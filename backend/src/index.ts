@@ -13,7 +13,6 @@ import userRoutes from './routes/user.routes';
 import inventoryRoutes from './routes/inventory.routes';
 import auditRoutes from './routes/audit.routes';
 import dataRoutes from './routes/data.routes';
-import migrate from './migrate'; // Corrected import for default export
 
 dotenv.config();
 
@@ -70,16 +69,8 @@ io.on('connection', (socket) => {
   });
 });
 
-// Run migrations and then start the server
-migrate()
-  .then(() => {
-    server.listen(port, () => {
-      console.log(`Server running on port ${port}`);
-    });
-  })
-  .catch((err: Error) => { // Explicitly type err as Error
-    console.error('Failed to run migrations or start server:', err);
-    process.exit(1);
-  });
+server.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
 
 export { io }; // Export io for use in controllers
