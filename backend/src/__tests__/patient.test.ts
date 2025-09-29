@@ -8,7 +8,7 @@ import {
   updatePatient,
   getPatientProfileByUserId,
 } from '../controllers/patient.controller';
-import { UserRole, User } from '../../../types';
+import { UserRole, User } from '../types/types';
 import { Request, Response, NextFunction } from 'express';
 
 // Mock the controller functions
