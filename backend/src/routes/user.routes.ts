@@ -6,7 +6,10 @@ import {
   updateUser,
   deleteUser,
 } from '../controllers/user.controller';
-import { authenticateToken as authenticate, authorizeRoles as authorize } from '../middleware/auth.middleware';
+import * as authMiddleware from '../middleware/auth.middleware';
+
+const authenticate = authMiddleware.authenticateToken;
+const authorize = authMiddleware.authorizeRoles;
 
 const router = Router();
 
