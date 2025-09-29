@@ -15,8 +15,8 @@ jest.mock('../controllers/user.controller');
 import { Request, Response, NextFunction } from 'express'; // Import types
 
 jest.mock('../middleware/auth.middleware', () => ({
-  authenticate: (req: Request, res: Response, next: NextFunction) => next(),
-  authorize: (roles: string[]) => (req: Request, res: Response, next: NextFunction) => next(),
+  authenticateToken: jest.fn((req: Request, res: Response, next: NextFunction) => next()),
+  authorizeRoles: jest.fn((roles: string[]) => (req: Request, res: Response, next: NextFunction) => next()),
 }));
 
 const app = express();
