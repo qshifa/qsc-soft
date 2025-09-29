@@ -11,11 +11,11 @@ To create a comprehensive, scalable, and intuitive frontend for managing all asp
 *   **React:** For building the user interface.
 *   **TypeScript:** For static typing and a robust codebase.
 *   **Tailwind CSS:** For styling the application.
-*   **Future Backend:** The application is architected to integrate with a **MySQL** relational database.
+*   **Future Backend:** The application is architected to integrate with a **PostgreSQL** relational database.
 
 ## Getting Started
 
-To run this project locally, follow these steps:
+To run this project locally with Docker and PostgreSQL, follow these steps:
 
 1.  **Clone the repository:**
     ```bash
@@ -23,23 +23,59 @@ To run this project locally, follow these steps:
     cd quranic-shifa-center-erp
     ```
 
-2.  **Install dependencies:**
-    This project uses ES modules and relies on a CDN for React, so no `npm install` is required for the core libraries. Ensure you have a modern web browser.
-
-3.  **Set up environment variables:**
-    When connecting to a real backend, you will need a `.env` file in the root of the project to store sensitive keys:
+2.  **Set up environment variables:**
+    Create a `.env` file in the root of the project and in the `backend/` directory with your PostgreSQL database credentials and other necessary variables. Refer to `backend/.env` and `.env` for examples.
+    Example for root `.env`:
     ```
-    API_BASE_URL=http://localhost:3001/api
-    API_KEY=your_backend_api_key_here
+    VITE_API_BASE_URL=http://localhost:5000/api
+    DB_HOST=localhost
+    DB_PORT=5433
+    DB_USER=postgres
+    DB_PASSWORD=postgres
+    DB_NAME=qsc_ehr
+    DB_SSL=false
     ```
-    *Note: The current implementation uses a mock API and does not require environment variables.*
+    Example for `backend/.env`:
+    ```
+    PORT=5000
+    DB_CONNECTION=postgresql
+    DB_HOST=localhost
+    DB_PORT=5433
+    DB_USER=qsc_user
+    DB_PASSWORD=qscpassword
+    DB_NAME=qsc_ehr
+    JWT_SECRET=your_jwt_secret_here
+    ```
 
-4.  **Run the application:**
-    Serve the `index.html` file using a local web server. A simple way to do this is with Python:
+3.  **Install Backend Dependencies:**
+    Navigate to the `backend/` directory and install Node.js dependencies:
     ```bash
-    python -m http.server
+    cd backend
+    npm install
+    cd ..
     ```
-    Or using a tool like the "Live Server" extension for Visual Studio Code.
+
+4.  **Start Docker Containers (PostgreSQL):**
+    Ensure Docker is running. From the project root, start the PostgreSQL database:
+    ```bash
+    docker compose up --build -d db
+    ```
+    This will pull the PostgreSQL image and start the database service.
+
+5.  **Run Database Migrations:**
+    After the database is up, run the migrations from the `backend` directory:
+    ```bash
+    cd backend
+    npm run migrate # Or npm run reset-db if you want to reset and migrate
+    cd ..
+    ```
+
+6.  **Run the Frontend Application:**
+    From the project root, start the frontend development server:
+    ```bash
+    npm run dev
+    ```
+    The application should be accessible at `http://localhost:5173` (or similar port).
 
 ## Folder Structure
 
@@ -70,11 +106,11 @@ This frontend application includes client-side validation and anti-phishing help
 
 ## Backend Integration Plan
 
-This frontend is architected to be "backend-ready" for a MySQL database. All data interactions are centralized in the `/lib/api.ts` file, which simulates API calls. The backend team should implement endpoints that match the functions defined in this file.
+This frontend is architected to be "backend-ready" for a PostgreSQL database. All data interactions are centralized in the `/lib/api.ts` file, which simulates API calls. The backend team should implement endpoints that match the functions defined in this file.
 
 ### Data Models
 
-The core data models are defined as TypeScript interfaces in `types.ts`. These interfaces should be used as a blueprint for creating the MySQL database tables. Key relationships are implied by ID fields (e.g., `Appointment.patientId` is a foreign key to the `Patients` table).
+The core data models are defined as TypeScript interfaces in `types.ts`. These interfaces should be used as a blueprint for creating the PostgreSQL database tables. Key relationships are implied by ID fields (e.g., `Appointment.patientId` is a foreign key to the `Patients` table).
 
 **Key Models:**
 *   `Patient`
