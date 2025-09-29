@@ -12,6 +12,6 @@
     "typeRoots": ["./node_modules/@types", "./src/@types"],
     "types": ["jest", "node"] // Add jest to types
   },
-  "include": ["src/**/*.ts", "src/@types/**/*.ts", "../types.ts", "src/__tests__/**/*.ts"], // Include test files
+  "include": ["src/**/*.ts", "src/@types/**/*.ts", "src/types/**/*.ts", "src/__tests__/**/*.ts"], // Include test files
   "exclude": ["node_modules", "../dist"]
 }

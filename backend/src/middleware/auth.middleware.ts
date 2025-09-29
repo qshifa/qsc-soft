@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { UserRole } from '../../../types'; // Import UserRole
+import { UserRole } from '../types/types'; // Import UserRole
 
 interface UserPayload {
   id: string;
