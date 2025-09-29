@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link id="favicon" rel="icon" type="image/svg++xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quranic Shifa Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      /*
+        ==============================================
+        QURANIC SHIFA CENTER - THEME & CORE STYLES
+        ==============================================
+        This stylesheet establishes a robust, maintainable theming system using CSS variables.
+        It ensures all UI components render correctly in both light and dark modes,
+        addressing issues with forms, text readability, and overall consistency.
+      */
+
+      /* 1. THEME COLOR VARIABLES
+      ----------------------------------------- */
+      :root {
+        /* Primary Action Colors (Sky) */
+        --color-primary: #0ea5e9; /* sky-500 */
+        --color-primary-strong: #0284c7; /* sky-600 */
+        --color-primary-soft: #f0f9ff; /* sky-50 */
+        --color-primary-soft-hover: #e0f2fe; /* sky-100 */
+        --color-primary-text: #075985; /* sky-900 */
+        --color-primary-focus-ring: rgba(14, 165, 233, 0.4);
+
+        /* Background Colors */
+        --bg-default: #f8fafc;      /* slate-50 */
+        --bg-card: #ffffff;
+        --bg-soft: #f1f5f9;        /* slate-100 */
+        --bg-grid-dot: #e2e8f0;    /* slate-200 */
+
+        /* Text Colors */
+        --text-heading: #0f172a;    /* slate-900 */
+        --text-default: #475569;    /* slate-600 */
+        --text-muted: #64748b;      /* slate-500 */
+        --text-inverted: #ffffff;
+
+        /* Border Colors */
+        --border-default: #e2e8f0;  /* slate-200 */
+        --border-muted: #f1f5f9;    /* slate-100 */
+
+        /* Form Element Colors */
+        --input-bg: #ffffff;
+        --input-border: #cbd5e1;
+        --input-text: #0f172a;
+        --input-placeholder: #94a3b8;
+        --checkbox-bg: #ffffff;
+        --checkbox-border: #94a3b8;
+        --checkbox-checked-bg: #0284c7; /* primary-600 */
+        --autofill-text: #0f172a;
+        --autofill-bg: #ffffff;
+
+        /* Shadows */
+        --shadow-color: 220 3% 15%;
+        --shadow-strength: 1%;
+        --shadow-sm: 0 1px 2px -1px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 9%));
+        --shadow-md: 0 3px 5px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 9%)),
+                     0 7px 14px -5px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 11%));
+        --shadow-lg: 0 -1px 3px 0 hsl(var(--shadow-color) / calc(var(--shadow-strength) + 2%)),
+                     0 1px 2px -5px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 2%)),
+                     0 2px 5px -5px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 4%)),
+                     0 4px 12px -5px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 5%)),
+                     0 12px 15px -5px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 7%));
+      }
+
+      .dark {
+        /* Primary Action Colors (Sky) */
+        --color-primary: #38bdf8; /* sky-400 */
+        --color-primary-strong: #7dd3fc; /* sky-300 */
+        --color-primary-soft: rgba(56, 189, 248, 0.1);
+        --color-primary-soft-hover: rgba(56, 189, 248, 0.15);
+        --color-primary-text: #f0f9ff; /* sky-50 */
+        
+        /* Background Colors */
+        --bg-default: #020617;      /* slate-950 */
+        --bg-card: #0f172a;        /* slate-900 */
+        --bg-soft: #1e293b;        /* slate-800 */
+        --bg-grid-dot: #334155;    /* slate-700 */
+
+        /* Text Colors */
+        --text-heading: #f8fafc;    /* slate-50 */
+        --text-default: #94a3b8;    /* slate-400 */
+        --text-muted: #64748b;      /* slate-500 */
+        --text-inverted: #0f172a;    /* slate-900 */
+
+        /* Border Colors */
+        --border-default: #1e293b;  /* slate-800 */
+        --border-muted: #0f172a;    /* slate-900 */
+
+        /* Form Element Colors */
+        --input-bg: #0f172a;
+        --input-border: #334155;
+        --input-text: #f8fafc;
+        --input-placeholder: #64748b;
+        --checkbox-bg: #1e293b;
+        --checkbox-border: #475569;
+        --checkbox-checked-bg: #0ea5e9; /* primary-500 */
+        --autofill-text: #f8fafc;
+        --autofill-bg: #1e293b;
+        
+        /* Shadows */
+        --shadow-color: 220 40% 2%;
+        --shadow-strength: 25%;
+      }
+
+      /* 2. CORE & RESET STYLES
+      ----------------------------------------- */
+      body {
+        font-family: 'Hind Siliguri', sans-serif;
+        background-color: var(--bg-default);
+        color: var(--text-default);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        color: var(--text-heading);
+      }
+
+      /* Responsive Text Size */
+      html:not(.text-size-large) {
+        font-size: 16px;
+      }
+      html.text-size-large {
+        font-size: 18px; /* Or 112.5% */
+      }
+
+      /* 3. UTILITY & COMPONENT STYLES
+      ----------------------------------------- */
+      .label-class {
+        display: block;
+        font-size: 0.875rem; /* 14px */
+        font-weight: 500;
+        color: var(--text-heading);
+        margin-bottom: 0.5rem;
+      }
+
+      .input-class, select.input-class, textarea.input-class {
+        display: block;
+        width: 100%;
+        padding: 0.625rem 0.875rem; /* 10px 14px */
+        background-color: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 0.5rem; /* 8px */
+        color: var(--input-text);
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .input-class::placeholder {
+        color: var(--input-placeholder);
+      }
+      .input-class:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px var(--color-primary-focus-ring);
+      }
+      
+      /* Autofill styles for Chrome/Safari */
+      .input-class:-webkit-autofill,
+      .input-class:-webkit-autofill:hover, 
+      .input-class:-webkit-autofill:focus, 
+      .input-class:-webkit-autofill:active {
+          -webkit-text-fill-color: var(--autofill-text) !important;
+          -webkit-box-shadow: 0 0 0 30px var(--autofill-bg) inset !important;
+          box-shadow: 0 0 0 30px var(--autofill-bg) inset !important;
+      }
+
+      input[type="checkbox"], input[type="radio"] {
+        background-color: var(--checkbox-bg);
+        border-color: var(--checkbox-border);
+      }
+      input[type="checkbox"]:checked, input[type="radio"]:checked {
+        background-color: var(--checkbox-checked-bg);
+        border-color: var(--checkbox-checked-bg);
+      }
+      
+      /* Style for file input from SystemSettings */
+      .file-input-class {
+        display: block;
+        width: 100%;
+        font-size: 0.875rem;
+        color: var(--text-default);
+      }
+
+      .file-input-class::file-selector-button {
+        padding: 0.5rem 1rem;
+        margin-right: 1rem;
+        border-width: 0px;
+        border-radius: 9999px;
+        background-color: var(--color-primary-soft);
+        color: var(--color-primary-text);
+        font-weight: 600;
+        cursor: pointer;
+        transition-property: background-color;
+        transition-duration: 200ms;
+      }
+
+      .file-input-class:hover::file-selector-button {
+        background-color: var(--color-primary-soft-hover);
+      }
+
+      /* The .dark variables handle the theming for the button automatically */
+      .dark .file-input-class {
+        color: var(--text-default);
+      }
+
+      .color-input-class {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 42px; /* Match input-class padding + border */
+        padding: 0.25rem;
+        background-color: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .color-input-class:focus-within {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px var(--color-primary-focus-ring);
+      }
+      .color-input-class::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      .color-input-class::-webkit-color-swatch {
+        border: none;
+        border-radius: 0.375rem; /* 6px */
+      }
+      
+      /* 4. ANIMATIONS
+      ----------------------------------------- */
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in-up {
+        animation: fade-in-up 0.5s ease-out forwards;
+      }
+
+      @keyframes fade-out-down {
+        from { opacity: 1; transform: translateY(0); }
+        to { opacity: 0; transform: translateY(10px); }
+      }
+      .animate-fade-out-down {
+        animation: fade-out-down 0.3s ease-in forwards;
+      }
+
+       /* Toast Animations */
+      @keyframes toast-in {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      .animate-toast-in {
+        animation: toast-in 0.5s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+      }
+
+      @keyframes toast-out {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+      .animate-toast-out {
+        animation: toast-out 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+
+    </style>
+  <link rel="stylesheet" href="/qsc/frontend/index.css">
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/qsc/frontend/assets/index-CXw3ienk.js"></script>
+</head>
+  <body>
+    <div id="root"></div>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+                500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e', 950: '#082f49'
+              }
+            }
+          }
+        },
+        darkMode: 'class',
+      }
+    </script>
+  </body>
+</html>

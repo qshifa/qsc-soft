@@ -1,0 +1,16 @@
+DO $$ BEGIN
+  CREATE TYPE user_role AS ENUM ('RECEPTIONIST', 'PRACTITIONER', 'ACCOUNTANT', 'ADMIN', 'PATIENT', 'ASSISTANT');
+  CREATE TYPE user_status AS ENUM ('Active', 'Inactive');
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role user_role NOT NULL,
+  status user_status NOT NULL DEFAULT 'Active',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

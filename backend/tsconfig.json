@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "commonjs",
+    "lib": ["es2020", "dom"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "../dist/backend",
+    "rootDir": "../",
+    "typeRoots": ["./node_modules/@types", "./backend/src/@types"],
+    "types": ["jest", "node"] // Add jest to types
+  },
+  "include": ["backend/src/**/*.ts", "backend/src/@types/**/*.ts", "types.ts", "backend/src/__tests__/**/*.ts"], // Include test files
+  "exclude": ["node_modules", "../dist"]
+}

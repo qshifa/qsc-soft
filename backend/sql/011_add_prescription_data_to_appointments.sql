@@ -1,0 +1,1 @@
+-- Column prescription_data already exists in Appointments table.

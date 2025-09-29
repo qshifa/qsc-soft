@@ -1,0 +1,7 @@
+{
+  "name": "Quranic Shifa Center EHR",
+  "description": "A mobile-first EHR software front-end UI for a Quranic Shifa Center Management System. The UI is modern, clean, and user-friendly, focusing on an excellent mobile experience for patients, receptionists, and administrators.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
