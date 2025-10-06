@@ -73,4 +73,25 @@ server.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });
 
+// Graceful shutdown handling
+import { cleanupTimers } from './controllers/calling.controller';
+
+process.on('SIGTERM', () => {
+  console.log('SIGTERM received, cleaning up...');
+  cleanupTimers();
+  server.close(() => {
+    console.log('Server closed');
+    process.exit(0);
+  });
+});
+
+process.on('SIGINT', () => {
+  console.log('SIGINT received, cleaning up...');
+  cleanupTimers();
+  server.close(() => {
+    console.log('Server closed');
+    process.exit(0);
+  });
+});
+
 export { io }; // Export io for use in controllers

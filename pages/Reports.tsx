@@ -11,8 +11,9 @@ const ChartTooltip: React.FC<{ content: string; position: { x: number; y: number
         <div
             className="fixed z-10 p-2 text-xs font-semibold text-white bg-slate-800/80 rounded-md shadow-lg pointer-events-none"
             style={{ left: position.x + 15, top: position.y + 15, transition: 'opacity 0.2s', opacity: 1 }}
-            dangerouslySetInnerHTML={{ __html: content }}
-        />
+        >
+            {content}
+        </div>
     );
 };
 
