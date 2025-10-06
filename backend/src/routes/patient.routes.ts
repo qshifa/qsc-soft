@@ -18,7 +18,7 @@ import {
 const router = Router();
 
 // Public route for patient registration (can be used by receptionists or patients themselves)
-router.post('/', authenticateToken, authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PATIENT']), createPatient); // Ensure patient can create their own profile
+router.post('/', authenticateToken, authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PATIENT']), createPatient);
 
 // Route to get the logged-in patient's profile
 router.get(
@@ -74,7 +74,7 @@ import upload from '../middleware/upload.middleware';
 router.post(
   '/:id/upload-picture',
   authenticateToken,
-  authorizeRoles(['Admin', 'Receptionist', 'Patient']),
+  authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PATIENT']),
   upload.single('profilePicture'),
   uploadProfilePicture
 );

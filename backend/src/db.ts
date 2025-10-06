@@ -11,11 +11,14 @@ const DB_NAME = process.env.DB_NAME;
 const DB_PORT = process.env.DB_PORT;
 const DB_SSL = process.env.DB_SSL === 'true'; // Convert to boolean
 
-if (!DB_HOST || !DB_USER || typeof DB_PASSWORD === 'undefined' || !DB_NAME) {
-  console.error(
-    'Error: Missing one or more essential database environment variables (DB_HOST, DB_USER, DB_PASSWORD, DB_NAME).'
-  );
-  process.exit(1); // Exit the process if critical variables are missing
+const isTestEnv = process.env.NODE_ENV === 'test';
+if (!isTestEnv) {
+  if (!DB_HOST || !DB_USER || typeof DB_PASSWORD === 'undefined' || !DB_NAME) {
+    console.error(
+      'Error: Missing one or more essential database environment variables (DB_HOST, DB_USER, DB_PASSWORD, DB_NAME).'
+    );
+    process.exit(1); // Exit the process if critical variables are missing
+  }
 }
 
 const parsedDbPort = DB_PORT ? parseInt(DB_PORT, 10) : 5432; // Default PostgreSQL port
@@ -39,16 +42,18 @@ const pool = new Pool({
   max: parseInt(process.env.DB_CONNECTION_LIMIT || '10', 10), // Max number of connections in the pool
 });
 
-// Test the database connection when the application starts
-pool
-  .connect()
-  .then((client: import('pg').PoolClient) => {
-    console.log('Successfully connected to the database.');
-    client.release(); // Release the client back to the pool
-  })
-  .catch((err: Error) => {
-    console.error('Failed to connect to the database:', err.message);
-    process.exit(1); // Exit if initial connection fails
-  });
+// Test the database connection when the application starts (skip in tests)
+if (!isTestEnv) {
+  pool
+    .connect()
+    .then((client: import('pg').PoolClient) => {
+      console.log('Successfully connected to the database.');
+      client.release(); // Release the client back to the pool
+    })
+    .catch((err: Error) => {
+      console.error('Failed to connect to the database:', err.message);
+      process.exit(1); // Exit if initial connection fails
+    });
+}
 
 export default pool;

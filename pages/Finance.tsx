@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useAppContext } from '../context/useAppContext';
-import { Invoice, PaymentRecord, UserRole } from '../types';
+import { Invoice, PaymentRecord, UserRole } from '../types.ts';
 import { IconPlus, IconEdit, IconTrash, IconSearch, IconDollarSign, IconFileText } from '../components/Icons';
 import ConfirmationModal from '../components/ConfirmationModal';
 import { useAuth } from '../context/AuthContext';

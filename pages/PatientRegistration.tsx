@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, FormField, FormFieldType } from '../types';
+import { View, FormField, FormFieldType } from '../types.ts';
 import { IconCamera, IconCheckCircle, IconSpinner, IconUserPlus, IconAlertTriangle } from '../components/Icons';
 import { ToastType } from '../components/Toast';
 import { scanTextForSuspiciousUrls } from '../types';
@@ -7,7 +7,7 @@ import { useAppContext } from '../context/useAppContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import { TranslationKeys } from '../lib/translations';
-import { UserRole, Patient } from '../types';
+import { UserRole, Patient } from '../types.ts';
 
 interface PatientRegistrationProps {
     navigate: (view: View) => void;

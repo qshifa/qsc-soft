@@ -4,6 +4,6 @@ import { authenticateToken, authorizeRoles } from '../middleware/auth.middleware
 
 const router = Router();
 
-router.get('/', authenticateToken, authorizeRoles(['Admin']), getAllAuditLogs);
+router.get('/', authenticateToken, authorizeRoles(['ADMIN']), getAllAuditLogs);
 
 export default router;

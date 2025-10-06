@@ -404,21 +404,8 @@ export const getAvailableSlots = async (req: Request, res: Response) => {
       .toLowerCase();
 
     let allPossibleSlots: string[] = [];
-    if (practitionerId) {
-      // Attempt to fetch practitioner's specific schedule if available
-      const practitionerResult: QueryResult = await pool.query(
-        'SELECT schedule FROM Practitioners WHERE id = $1',
-        [practitionerId]
-      );
-
-      if (practitionerResult.rows.length > 0 && practitionerResult.rows[0].schedule) {
-        const practitionerSchedule = JSON.parse(practitionerResult.rows[0].schedule); // Assuming schedule is stored as JSON string
-        const daySchedule = practitionerSchedule[dayOfWeek];
-        if (daySchedule && daySchedule.length === 2) {
-          allPossibleSlots = generateTimeSlots(daySchedule[0], daySchedule[1], DEFAULT_SLOT_DURATION_MINUTES);
-        }
-      }
-    }
+    // Note: Practitioner-specific schedules are not implemented in the current schema.
+    // We always fall back to default working hours for now.
 
     // If no specific practitioner schedule or invalid, use default working hours
     if (allPossibleSlots.length === 0) {

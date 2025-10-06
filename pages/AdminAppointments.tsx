@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Appointment, UserRole, Patient, Practitioner } from '../types';
+import { Appointment, UserRole, Patient, Practitioner } from '../types.ts';
 import { useAppContext } from '../context/useAppContext';
 import { IconSearch, IconCalendar, IconUser, IconCheckCircle, IconXCircle, IconEdit, IconTrash, IconSpinner } from '../components/Icons';
 import { ToastType } from '../components/Toast';

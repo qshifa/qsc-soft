@@ -1,7 +1,7 @@
 
 
 import React, { useState, useEffect } from 'react';
-import { Appointment } from '../types';
+import { Appointment } from '../types.ts';
 import { IconSearch, IconSpinner, IconCheckCircle } from '../components/Icons';
 import { getStatusChip } from '../components/utils';
 import { useAppContext } from '../context/useAppContext';

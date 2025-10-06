@@ -16,13 +16,13 @@ const router = Router();
 router.get(
   '/:id',
   authenticateToken,
-  authorizeRoles(['Admin', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'PRACTITIONER']),
   getPractitionerProfile
 );
 router.put(
   '/:id',
   authenticateToken,
-  authorizeRoles(['Admin', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'PRACTITIONER']),
   updatePractitionerProfile
 );
 
@@ -30,13 +30,13 @@ router.put(
 router.put(
   '/appointments/:id/diagnosis',
   authenticateToken,
-  authorizeRoles(['Practitioner']),
+  authorizeRoles(['PRACTITIONER']),
   saveDiagnosis
 );
 router.put(
   '/appointments/:id/prescription',
   authenticateToken,
-  authorizeRoles(['Practitioner']),
+  authorizeRoles(['PRACTITIONER']),
   savePrescription
 );
 

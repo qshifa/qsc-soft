@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Appointment, Patient, UserRole } from '../types'; // Import UserRole
+import { Appointment, Patient, UserRole } from '../types.ts';
 import { IconFileText, IconDollarSign, IconBellRing } from '../components/Icons';
 import { getStatusChip } from '../components/utils';
 import { useAppContext } from '../context/useAppContext';
 import { api } from '../lib/api';
 import { ToastType } from '../components/Toast'; // Assuming ToastType is defined here or similar
-import { View } from '../types'; // Import View for navigation
+import { View } from '../types.ts';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate
 
 // This is a placeholder for a real QR code component like qrcode.react

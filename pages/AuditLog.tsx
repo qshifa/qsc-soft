@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAppContext } from '../context/useAppContext';
-import { AuditLogEntry, UserRole } from '../types';
+import { AuditLogEntry, UserRole } from '../types.ts';
 import { IconSearch, IconFilter, IconXCircle, IconShield } from '../components/Icons';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';

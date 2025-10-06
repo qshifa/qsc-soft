@@ -15,7 +15,7 @@ const router = Router();
 router.post(
   '/next',
   authenticateToken,
-  authorizeRoles(['Receptionist']),
+  authorizeRoles(['RECEPTIONIST']),
   callNextPatient
 );
 
@@ -23,7 +23,7 @@ router.post(
 router.post(
   '/no-show',
   authenticateToken,
-  authorizeRoles(['Receptionist']),
+  authorizeRoles(['RECEPTIONIST']),
   handleNoShow
 );
 
@@ -31,7 +31,7 @@ router.post(
 router.post(
   '/announcements',
   authenticateToken,
-  authorizeRoles(['Admin', 'Receptionist']),
+  authorizeRoles(['ADMIN', 'RECEPTIONIST']),
   broadcastAnnouncement
 );
 

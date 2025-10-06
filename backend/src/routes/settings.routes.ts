@@ -21,11 +21,11 @@ import {
 const router = Router();
 
 // General Settings (Key-Value Store)
-router.get('/:key', authenticateToken, authorizeRoles(['Admin']), getSetting);
+router.get('/:key', authenticateToken, authorizeRoles(['ADMIN']), getSetting);
 router.put(
   '/:key',
   authenticateToken,
-  authorizeRoles(['Admin']),
+  authorizeRoles(['ADMIN']),
   updateSetting
 );
 
@@ -33,19 +33,19 @@ router.put(
 router.get(
   '/data-lists/:listName',
   authenticateToken,
-  authorizeRoles(['Admin', 'Receptionist', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PRACTITIONER']),
   getDataList
 );
 router.post(
   '/data-lists/:listName/add',
   authenticateToken,
-  authorizeRoles(['Admin']),
+  authorizeRoles(['ADMIN']),
   addItemToList
 );
 router.delete(
   '/data-lists/:listName/:itemIndex',
   authenticateToken,
-  authorizeRoles(['Admin']),
+  authorizeRoles(['ADMIN']),
   deleteItemFromList
 );
 
@@ -53,13 +53,13 @@ router.delete(
 router.post(
   '/notifications/test-email',
   authenticateToken,
-  authorizeRoles(['Admin']),
+  authorizeRoles(['ADMIN']),
   sendTestEmail
 );
 router.post(
   '/notifications/test-sms',
   authenticateToken,
-  authorizeRoles(['Admin']),
+  authorizeRoles(['ADMIN']),
   sendTestSms
 );
 
@@ -67,25 +67,25 @@ router.post(
 router.post(
   '/articles',
   authenticateToken,
-  authorizeRoles(['Admin']),
+  authorizeRoles(['ADMIN']),
   createArticle
 );
 router.get(
   '/articles',
   authenticateToken,
-  authorizeRoles(['Admin', 'Patient', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'PATIENT', 'PRACTITIONER']),
   getAllArticles
 );
 router.get(
   '/articles/:id',
   authenticateToken,
-  authorizeRoles(['Admin', 'Patient', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'PATIENT', 'PRACTITIONER']),
   getArticleById
 );
 router.put(
   '/articles/:id',
   authenticateToken,
-  authorizeRoles(['Admin']),
+  authorizeRoles(['ADMIN']),
   updateArticle
 );
 router.delete(

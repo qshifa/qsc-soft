@@ -9,9 +9,9 @@ import { authenticateToken, authorizeRoles } from '../middleware/auth.middleware
 
 const router = Router();
 
-router.get('/', authenticateToken, authorizeRoles(['Admin', 'Accountant']), getAllInventoryItems);
-router.post('/', authenticateToken, authorizeRoles(['Admin', 'Accountant']), createInventoryItem);
-router.put('/:id', authenticateToken, authorizeRoles(['Admin', 'Accountant']), updateInventoryItem);
-router.delete('/:id', authenticateToken, authorizeRoles(['Admin', 'Accountant']), deleteInventoryItem);
+router.get('/', authenticateToken, authorizeRoles(['ADMIN', 'ACCOUNTANT']), getAllInventoryItems);
+router.post('/', authenticateToken, authorizeRoles(['ADMIN', 'ACCOUNTANT']), createInventoryItem);
+router.put('/:id', authenticateToken, authorizeRoles(['ADMIN', 'ACCOUNTANT']), updateInventoryItem);
+router.delete('/:id', authenticateToken, authorizeRoles(['ADMIN', 'ACCOUNTANT']), deleteInventoryItem);
 
 export default router;

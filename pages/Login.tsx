@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { api } from '../lib/api';
-import { UserRole } from '../types';
+import { UserRole } from '../types.ts';
 import { ToastType } from '../components/Toast';
 import { useAppContext } from '../context/useAppContext'; // Keep useAppContext for 't'
 import { useAuth } from '../context/AuthContext'; // Import useAuth

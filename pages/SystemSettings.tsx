@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { IconAlertTriangle, IconUsers, IconUserPlus, IconShield, IconSettings, IconCalendar, IconCheckCircle, IconXCircle, IconTicket, IconFileText, IconMail, IconSpinner, IconMessageSquare, IconChevronDown, IconArrowUp, IconArrowDown, IconTrash, IconPlus, IconGripVertical, IconImage, IconVolume2, IconBookOpen, IconX, IconEdit, IconLayoutGrid, IconClipboardList } from '../components/Icons';
-import { UserRole, User, TokenSettings, TokenComponent, TokenComponentType, BrandingSettings, AnnouncementSettings, EducationalArticle, FormField } from '../types';
+import { UserRole, User, TokenSettings, TokenComponent, TokenComponentType, BrandingSettings, AnnouncementSettings, EducationalArticle, FormField } from '../types.ts';
 import ConfirmationModal from '../components/ConfirmationModal';
 import UserEditModal from '../components/UserEditModal';
 import { ToastType } from '../components/Toast';

@@ -18,32 +18,32 @@ const router = Router();
 router.post(
   '/',
   authenticateToken,
-  authorizeRoles(['Admin', 'Receptionist', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PRACTITIONER']),
   createTask
 );
 router.get(
   '/',
   authenticateToken,
-  authorizeRoles(['Admin', 'Receptionist', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PRACTITIONER']),
   getAllTasks
 );
 router.get(
   '/:id',
   authenticateToken,
-  authorizeRoles(['Admin', 'Receptionist', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PRACTITIONER']),
   getTaskById
 );
 router.put(
   '/:id',
   authenticateToken,
-  authorizeRoles(['Admin', 'Receptionist', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PRACTITIONER']),
   updateTask
 );
-router.delete('/:id', authenticateToken, authorizeRoles(['Admin']), deleteTask);
+router.delete('/:id', authenticateToken, authorizeRoles(['ADMIN']), deleteTask);
 router.put(
   '/reorder',
   authenticateToken,
-  authorizeRoles(['Admin', 'Receptionist', 'Practitioner']),
+  authorizeRoles(['ADMIN', 'RECEPTIONIST', 'PRACTITIONER']),
   reorderTasks
 ); // For reordering tasks
 

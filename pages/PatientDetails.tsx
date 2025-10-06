@@ -1,5 +1,5 @@
 import React from 'react';
-import { Patient, Appointment, View } from '../types';
+import { Patient, Appointment, View } from '../types.ts';
 import { IconArrowLeft, IconCheckCircle, IconXCircle, IconUser, IconPhone, IconMail, IconCalendar, IconClipboardList, IconAlertTriangle } from '../components/Icons';
 import { getStatusChip } from '../components/utils';
 import { useAppContext } from '../context/useAppContext';

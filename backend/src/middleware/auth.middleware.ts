@@ -27,9 +27,15 @@ export const authenticateToken = (
     return res.status(401).json({ message: 'Authentication token required' });
   }
 
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    console.error('JWT_SECRET is missing in environment variables');
+    return res.status(500).json({ message: 'Server misconfiguration: JWT secret missing' });
+  }
+
   jwt.verify(
     token,
-    process.env.JWT_SECRET || 'supersecretjwtkey',
+    secret,
     (err, user) => {
       if (err) {
         return res.status(403).json({ message: 'Invalid or expired token' });

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAppContext } from '../context/useAppContext';
-import { InventoryItem, UserRole } from '../types';
+import { InventoryItem, UserRole } from '../types.ts';
 import { IconPlus, IconEdit, IconTrash, IconSearch, IconBox } from '../components/Icons';
 import ConfirmationModal from '../components/ConfirmationModal';
 import { useAuth } from '../context/AuthContext';
