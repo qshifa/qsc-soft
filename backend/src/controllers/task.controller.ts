@@ -71,10 +71,25 @@ export const updateTask = async (req: Request, res: Response) => {
   const { text, is_completed, role, user_id } = req.body;
 
   try {
-    const result: QueryResult = await pool.query(
-      'UPDATE Tasks SET text = $1, is_completed = $2, role = $3, user_id = $4 WHERE id = $5',
-      [text, is_completed, role, user_id, id]
-    );
+    let paramCount = 1;
+    const params: (string | number | boolean | null)[] = [];
+    const updateFields: string[] = [];
+
+    if (text !== undefined) { updateFields.push(`text = $${paramCount++}`); params.push(text); }
+    if (is_completed !== undefined) { updateFields.push(`is_completed = $${paramCount++}`); params.push(is_completed); }
+    if (role !== undefined) { updateFields.push(`role = $${paramCount++}`); params.push(role); }
+    if (user_id !== undefined) { updateFields.push(`user_id = $${paramCount++}`); params.push(user_id); }
+
+    if (updateFields.length === 0) {
+      return res.status(400).json({ message: 'No fields to update' });
+    }
+
+    params.push(id); // Add task ID for WHERE clause
+
+    const updateQuery = `UPDATE Tasks SET ${updateFields.join(', ')} WHERE id = $${paramCount}`;
+
+    const result: QueryResult = await pool.query(updateQuery, params);
+
     if (result.rowCount === 0) {
       return res.status(404).json({ message: 'Task not found' });
     }

@@ -37,12 +37,11 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/calls', callingRoutes);
 app.use('/api/practitioners', practitionerRoutes);
 app.use('/api/finance', financeRoutes);
-app.use('/api/settings', settingsRoutes);
+app.use('/api/settings', settingsRoutes); // Settings routes include /articles endpoints
 app.use('/api/tasks', taskRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/inventory', inventoryRoutes);
 app.use('/api/audit-logs', auditRoutes);
-app.use('/api/articles', settingsRoutes);
 app.use('/api/data', dataRoutes);
 
 import { errorMiddleware } from './middleware/error.middleware';
@@ -56,8 +55,9 @@ import { Server as SocketIOServer } from 'socket.io';
 const server = http.createServer(app);
 const io = new SocketIOServer(server, {
   cors: {
-    origin: '*', // Adjust this to your frontend URL in production
+    origin: process.env.CORS_ORIGIN || 'http://localhost:5173', // Use environment variable for allowed origin
     methods: ['GET', 'POST'],
+    credentials: true,
   },
 });
 

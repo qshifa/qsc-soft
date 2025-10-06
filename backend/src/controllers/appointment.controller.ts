@@ -174,20 +174,25 @@ export const createAppointment = async (req: Request, res: Response) => {
     }
 
     // Send confirmation email
-    const patientEmailResult: QueryResult = await pool.query(
-      'SELECT email FROM Patients WHERE id = $1',
-      [patient_id]
-    );
-    if (patientEmailResult.rows.length > 0) {
-      const patientEmail = patientEmailResult.rows[0].email;
-      if (patientEmail) {
-        await transporter.sendMail({
-          from: process.env.EMAIL_FROM,
-          to: patientEmail,
-          subject: 'Appointment Confirmation',
-          html: `Your appointment on ${date} at ${time} has been successfully booked.`,
-        });
+    try {
+      const patientEmailResult: QueryResult = await pool.query(
+        'SELECT email FROM Patients WHERE id = $1',
+        [patient_id]
+      );
+      if (patientEmailResult.rows.length > 0) {
+        const patientEmail = patientEmailResult.rows[0].email;
+        if (patientEmail) {
+          await transporter.sendMail({
+            from: process.env.EMAIL_FROM,
+            to: patientEmail,
+            subject: 'Appointment Confirmation',
+            html: `Your appointment on ${date} at ${time} has been successfully booked.`,
+          });
+        }
       }
+    } catch (emailError) {
+      console.error('Error sending confirmation email:', emailError);
+      // Don't fail the appointment creation if email fails
     }
 
     res
@@ -348,11 +353,11 @@ export const updateAppointment = async (req: Request, res: Response) => {
     if (call_count !== undefined) { updateFields.push(`call_count = $${paramCount++}`); params.push(call_count); }
     if (missed_turn !== undefined) { updateFields.push(`missed_turn = $${paramCount++}`); params.push(missed_turn); }
 
-    updateFields.push(`updated_at = CURRENT_TIMESTAMP`); // Explicitly update timestamp
-
     if (updateFields.length === 0) {
       return res.status(400).json({ message: 'No fields to update' });
     }
+
+    updateFields.push(`updated_at = CURRENT_TIMESTAMP`); // Explicitly update timestamp
 
     params.push(id); // Add appointment ID for WHERE clause
 

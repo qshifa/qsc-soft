@@ -2,35 +2,19 @@ import { Request, Response } from 'express';
 import pool from '../db';
 import { QueryResult, PoolClient } from 'pg'; // Import QueryResult and PoolClient from pg
 
-// Helper to generate patient ID (P00123)
-async function generatePatientId(): Promise<string> {
-  let client: PoolClient | null = null;
-  try {
-    client = await pool.connect(); // Get a client from the pool
-    await client.query('BEGIN'); // Start transaction
-
-    const rowsResult: QueryResult = await client.query(
-      'SELECT id FROM Patients ORDER BY id DESC LIMIT 1 FOR UPDATE'
-    );
-    let nextIdNum = 1;
-    if (rowsResult.rows.length > 0) {
-      const lastId = rowsResult.rows[0].id;
-      const num = parseInt(lastId.replace('P', '')) + 1;
-      nextIdNum = num;
-    }
-    const nextId = `P${String(nextIdNum).padStart(5, '0')}`;
-    await client.query('COMMIT'); // Commit transaction
-    return nextId;
-  } catch (error) {
-    if (client) {
-      await client.query('ROLLBACK'); // Rollback transaction on error
-    }
-    throw error;
-  } finally {
-    if (client) {
-      client.release(); // Release the client back to the pool
-    }
+// Helper to generate patient ID within a transaction (P00123)
+async function generatePatientId(client: PoolClient): Promise<string> {
+  const rowsResult: QueryResult = await client.query(
+    'SELECT id FROM Patients ORDER BY id DESC LIMIT 1 FOR UPDATE'
+  );
+  let nextIdNum = 1;
+  if (rowsResult.rows.length > 0) {
+    const lastId = rowsResult.rows[0].id;
+    const num = parseInt(lastId.replace('P', '')) + 1;
+    nextIdNum = num;
   }
+  const nextId = `P${String(nextIdNum).padStart(5, '0')}`;
+  return nextId;
 }
 
 // Create a new patient
@@ -63,6 +47,7 @@ export const createPatient = async (req: Request, res: Response) => {
       .json({ message: 'Patient name, country, mobile, DOB, gender, NID, registration date, status, and blood group are required' });
   }
 
+  let client: PoolClient | null = null;
   try {
     if (userIdFromToken) {
         const existingPatientResult: QueryResult = await pool.query(
@@ -74,8 +59,12 @@ export const createPatient = async (req: Request, res: Response) => {
         }
     }
 
-    const patientId = await generatePatientId();
-    const insertResult: QueryResult = await pool.query(
+    // Use transaction to prevent race condition in ID generation
+    client = await pool.connect();
+    await client.query('BEGIN');
+
+    const patientId = await generatePatientId(client);
+    const insertResult: QueryResult = await client.query(
       `INSERT INTO Patients (id, name, age, gender, mobile, email, address, emergency_contact, country, has_previous_ruqyah, previous_experience, profile_picture_url, passport_number, user_id, date_of_birth, nid, registration_date, status, blood_group)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19) RETURNING id`, // RETURNING id for PostgreSQL
       [
@@ -101,6 +90,8 @@ export const createPatient = async (req: Request, res: Response) => {
       ]
     );
 
+    await client.query('COMMIT');
+
     const newPatientResult: QueryResult = await pool.query(
       'SELECT id, name, age, gender, mobile, email, address, emergency_contact, country, has_previous_ruqyah, previous_experience, profile_picture_url, passport_number, user_id, missed_appointment_count, created_at, updated_at, date_of_birth, nid, registration_date, status, blood_group FROM Patients WHERE id = $1',
       [patientId]
@@ -110,10 +101,17 @@ export const createPatient = async (req: Request, res: Response) => {
       .status(201)
       .json({ message: 'Patient registered successfully', patient: newPatientResult.rows[0] });
   } catch (error) {
+    if (client) {
+      await client.query('ROLLBACK');
+    }
     console.error('Error creating patient:', error);
     res
       .status(500)
       .json({ message: 'Server error during patient registration' });
+  } finally {
+    if (client) {
+      client.release();
+    }
   }
 };
 
@@ -235,11 +233,11 @@ export const updatePatient = async (req: Request, res: Response) => {
     if (status !== undefined) { updateFields.push(`status = $${paramCount++}`); params.push(status); }
     if (blood_group !== undefined) { updateFields.push(`blood_group = $${paramCount++}`); params.push(blood_group); }
 
-    updateFields.push(`updated_at = CURRENT_TIMESTAMP`); // Explicitly update timestamp
-
     if (updateFields.length === 0) {
       return res.status(400).json({ message: 'No fields to update' });
     }
+
+    updateFields.push(`updated_at = CURRENT_TIMESTAMP`); // Explicitly update timestamp
 
     params.push(id); // Add patient ID for WHERE clause
 
