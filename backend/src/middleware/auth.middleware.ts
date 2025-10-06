@@ -20,6 +20,10 @@ export const authenticateToken = (
   res: Response,
   next: NextFunction
 ) => {
+  if (!process.env.JWT_SECRET) {
+    console.error('Security error: JWT_SECRET is not set');
+    return res.status(500).json({ message: 'Server misconfiguration' });
+  }
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
 
@@ -29,7 +33,7 @@ export const authenticateToken = (
 
   jwt.verify(
     token,
-    process.env.JWT_SECRET || 'supersecretjwtkey',
+    process.env.JWT_SECRET,
     (err, user) => {
       if (err) {
         return res.status(403).json({ message: 'Invalid or expired token' });
@@ -42,7 +46,17 @@ export const authenticateToken = (
 
 export const authorizeRoles = (roles: string[]) => {
   return (req: Request, res: Response, next: NextFunction) => {
-    if (!req.user || !roles.includes(req.user.role)) {
+    if (!req.user) {
+      return res
+        .status(403)
+        .json({ message: 'Access denied: Insufficient permissions' });
+    }
+
+    // Normalize roles to handle mismatched casing across routes
+    const normalizedAllowed = new Set(roles.map((r) => r.toUpperCase()));
+    const userRole = String(req.user.role).toUpperCase();
+
+    if (!normalizedAllowed.has(userRole)) {
       return res
         .status(403)
         .json({ message: 'Access denied: Insufficient permissions' });

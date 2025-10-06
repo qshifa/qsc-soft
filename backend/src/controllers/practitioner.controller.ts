@@ -6,10 +6,10 @@ import { QueryResult } from 'pg'; // Import QueryResult from pg
 export const getPractitionerProfile = async (req: Request, res: Response) => {
   const { id } = req.params; // Practitioner ID (PR001)
   try {
-    const rowsResult: QueryResult = await pool.query(
+  const rowsResult: QueryResult = await pool.query(
       `SELECT P.id, P.name, P.specialty, P.profile_picture_url, U.email, U.role
-       FROM Practitioners P
-       JOIN Users U ON P.user_id = U.id
+       FROM practitioners P
+       JOIN users U ON P.user_id = U.id
        WHERE P.id = $1`,
       [id]
     );
@@ -35,7 +35,7 @@ export const updatePractitionerProfile = async (
 
   try {
     const result: QueryResult = await pool.query(
-      `UPDATE Practitioners SET name = $1, specialty = $2, profile_picture_url = $3
+      `UPDATE practitioners SET name = $1, specialty = $2, profile_picture_url = $3
        WHERE id = $4`,
       [name, specialty, profile_picture_url, id]
     );

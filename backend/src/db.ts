@@ -33,7 +33,7 @@ const pool = new Pool({
   user: DB_USER,
   password: DB_PASSWORD,
   database: DB_NAME,
-  ssl: DB_SSL ? { rejectUnauthorized: false } : false, // For local development, rejectUnauthorized can be false
+  ssl: DB_SSL ? { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' } : false,
   // connectionTimeoutMillis: 10000, // How long to wait for a connection to be established (in ms)
   // idleTimeoutMillis: 30000, // How long a client is allowed to remain idle in the pool before being closed
   max: parseInt(process.env.DB_CONNECTION_LIMIT || '10', 10), // Max number of connections in the pool

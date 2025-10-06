@@ -7,8 +7,7 @@ export const getAllData = async (req: Request, res: Response) => {
   const userRole = req.user?.role;
   const userId = req.user?.id; // Get the user ID from the authenticated request
 
-  console.log('getAllData: User Role:', userRole); // Debug log
-  console.log('getAllData: User ID:', userId); // Debug log
+  // Avoid verbose logging of user context in production
 
   try {
     let queries = [];
@@ -42,13 +41,13 @@ export const getAllData = async (req: Request, res: Response) => {
         // First, find the patient_id associated with the logged-in user_id
         queries.push(pool.query('SELECT id FROM patients WHERE user_id = $1', [userId]));
         // Then, fetch appointments for this patient_id (will be done after getting patientId)
-        // And fetch tasks relevant to this patient (if any, or general tasks)
-        queries.push(pool.query('SELECT * FROM tasks WHERE user_id = $1 OR role = \'PATIENT\'', [userId]));
+        // Fetch only tasks tied to this user; tasks table role enum does not include PATIENT
+        queries.push(pool.query('SELECT * FROM tasks WHERE user_id = $1', [userId]));
     }
 
 
     const results: QueryResult[] = await Promise.all(queries); // Explicitly type results
-    console.log('getAllData: Raw query results:', results); // Debug log
+    // Intentionally not logging raw query results to avoid leaking data
 
     const data: { [key: string]: any } = {};
     data.articles = results[0].rows; // Access rows property
@@ -85,7 +84,7 @@ export const getAllData = async (req: Request, res: Response) => {
         }
     }
 
-    console.log('getAllData: Final data sent to frontend:', data); // Debug log
+    // Intentionally not logging large payloads
     res.status(200).json(data);
   } catch (error) {
     console.error('Error fetching all data:', error);

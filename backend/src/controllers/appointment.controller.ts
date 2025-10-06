@@ -90,7 +90,7 @@ export const createAppointment = async (req: Request, res: Response) => {
 
     // Check for double booking
     let checkConflictQuery = 'SELECT id FROM Appointments WHERE date = $1 AND time = $2 AND status IN ($3, $4, $5, $6, $7)';
-    const checkConflictParams: (string | boolean)[] = [
+    const checkConflictParams: (string | number)[] = [
         date,
         time,
         'Pending',
@@ -429,7 +429,7 @@ export const getAvailableSlots = async (req: Request, res: Response) => {
     }
 
     let bookedSlotsQuery = 'SELECT time FROM Appointments WHERE date = $1 AND status IN ($2, $3, $4, $5, $6)';
-    const bookedSlotsParams: (string | boolean)[] = [
+    const bookedSlotsParams: (string | number)[] = [
         date as string,
         'Pending',
         'Confirmed',

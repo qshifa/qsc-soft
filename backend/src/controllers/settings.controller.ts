@@ -204,7 +204,7 @@ export const createArticle = async (req: Request, res: Response) => {
 
   try {
     const result: QueryResult = await pool.query(
-      'INSERT INTO EducationalArticles (title, content, category, author_id) VALUES ($1, $2, $3, $4) RETURNING id', // RETURNING id for PostgreSQL
+      'INSERT INTO educational_articles (title, content, category, author_id) VALUES ($1, $2, $3, $4) RETURNING id',
       [title, content, category, author_id]
     );
     res
@@ -223,7 +223,7 @@ export const createArticle = async (req: Request, res: Response) => {
 export const getAllArticles = async (req: Request, res: Response) => {
   const { category } = req.query;
   let query =
-    'SELECT EA.*, U.name AS author_name FROM EducationalArticles EA LEFT JOIN Users U ON EA.author_id = U.id WHERE 1=1';
+    'SELECT EA.*, U.name AS author_name FROM educational_articles EA LEFT JOIN users U ON EA.author_id = U.id WHERE 1=1';
   const params: string[] = [];
   let paramCount = 1;
 
@@ -246,7 +246,7 @@ export const getArticleById = async (req: Request, res: Response) => {
   const { id } = req.params;
   try {
     const rowsResult: QueryResult = await pool.query(
-      'SELECT EA.*, U.name AS author_name FROM EducationalArticles EA LEFT JOIN Users U ON EA.author_id = U.id WHERE EA.id = $1',
+      'SELECT EA.*, U.name AS author_name FROM educational_articles EA LEFT JOIN users U ON EA.author_id = U.id WHERE EA.id = $1',
       [id]
     );
     if (rowsResult.rows.length === 0) {
@@ -266,7 +266,7 @@ export const updateArticle = async (req: Request, res: Response) => {
 
   try {
     const result: QueryResult = await pool.query(
-      'UPDATE EducationalArticles SET title = $1, content = $2, category = $3 WHERE id = $4',
+      'UPDATE educational_articles SET title = $1, content = $2, category = $3 WHERE id = $4',
       [title, content, category, id]
     );
     if (result.rowCount === 0) {
@@ -284,7 +284,7 @@ export const deleteArticle = async (req: Request, res: Response) => {
   const { id } = req.params;
   try {
     const result: QueryResult = await pool.query(
-      'DELETE FROM EducationalArticles WHERE id = $1',
+      'DELETE FROM educational_articles WHERE id = $1',
       [id]
     );
     if (result.rowCount === 0) {

@@ -23,7 +23,10 @@ import { auditLog } from './middleware/audit.middleware';
 
 // ... existing imports ...
 
-app.use(cors());
+app.use(cors({
+  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*',
+  credentials: process.env.CORS_CREDENTIALS === 'true',
+}));
 app.use(express.json());
 app.use(auditLog); // Apply audit logging middleware globally
 

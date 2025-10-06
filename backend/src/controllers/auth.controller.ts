@@ -6,7 +6,6 @@ import { QueryResult, PoolClient } from 'pg'; // Import QueryResult and PoolClie
 
 // Register a new user
 export const register = async (req: Request, res: Response) => {
-  console.log('Register request received:', req.body);
   const { name, email, password, role } = req.body;
 
   if (!name || !email || !password || !role) {
@@ -29,14 +28,14 @@ export const register = async (req: Request, res: Response) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const insertUserResult: QueryResult = await pool.query(
-      'INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING id', // RETURNING id for PostgreSQL
+      'INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING id',
       [name, email, hashedPassword, role]
     );
 
     const userId = insertUserResult.rows[0].id; // Get the returned ID
 
-    // Optionally create a practitioner entry if the role is 'Practitioner'
-    if (role === 'Practitioner') {
+    // Optionally create a practitioner entry if the role is PRACTITIONER
+    if (role === 'PRACTITIONER') {
       client = await pool.connect(); // Get a client for the transaction
       try {
         await client.query('BEGIN'); // Start transaction
@@ -70,8 +69,8 @@ export const register = async (req: Request, res: Response) => {
     }
 
     if (!process.env.JWT_SECRET) {
-      console.error('JWT_SECRET is missing in environment variables');
-      throw new Error('JWT_SECRET is missing in environment variables');
+      console.error('Security error: JWT_SECRET is not set');
+      return res.status(500).json({ message: 'Server misconfiguration' });
     }
 
     const token = jwt.sign(
@@ -129,8 +128,8 @@ export const login = async (req: Request, res: Response) => {
     }
 
     if (!process.env.JWT_SECRET) {
-      console.error('JWT_SECRET is missing in environment variables');
-      throw new Error('JWT_SECRET is missing in environment variables');
+      console.error('Security error: JWT_SECRET is not set');
+      return res.status(500).json({ message: 'Server misconfiguration' });
     }
 
     const token = jwt.sign(
