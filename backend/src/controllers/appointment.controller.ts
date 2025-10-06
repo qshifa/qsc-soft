@@ -17,8 +17,24 @@ const DEFAULT_WORKING_HOURS = {
 
 function generateTimeSlots(startTime: string, endTime: string, duration: number): string[] {
   const slots: string[] = [];
-  let [startHour, startMinute] = startTime.split(':').map(Number);
-  let [endHour, endMinute] = endTime.split(':').map(Number);
+  
+  // Validate input format
+  const startParts = startTime.split(':');
+  const endParts = endTime.split(':');
+  
+  if (startParts.length !== 2 || endParts.length !== 2) {
+    throw new Error('Invalid time format. Expected HH:MM format.');
+  }
+  
+  const [startHour, startMinute] = startParts.map(Number);
+  const [endHour, endMinute] = endParts.map(Number);
+  
+  // Validate time values
+  if (isNaN(startHour) || isNaN(startMinute) || isNaN(endHour) || isNaN(endMinute) ||
+      startHour < 0 || startHour > 23 || endHour < 0 || endHour > 23 ||
+      startMinute < 0 || startMinute > 59 || endMinute < 0 || endMinute > 59) {
+    throw new Error('Invalid time values. Hours must be 0-23, minutes must be 0-59.');
+  }
 
   let currentHour = startHour;
   let currentMinute = startMinute;
@@ -118,7 +134,12 @@ export const createAppointment = async (req: Request, res: Response) => {
     const qr_code_data = uuidv4(); // Generate a unique QR code data
 
     // Calculate consultation_fee based on the number of additionalMembers.
-    let finalConsultationFee = parseFloat(consultation_fee);
+    const parsedConsultationFee = parseFloat(consultation_fee);
+    if (isNaN(parsedConsultationFee) || parsedConsultationFee < 0) {
+      return res.status(400).json({ message: 'Invalid consultation fee. Must be a positive number.' });
+    }
+    
+    let finalConsultationFee = parsedConsultationFee;
     if (additionalMembers && additionalMembers.length > 0) {
       // Example: Add a fixed amount per additional member or a percentage
       finalConsultationFee += additionalMembers.length * 50; // Example: $50 per additional member
@@ -412,10 +433,15 @@ export const getAvailableSlots = async (req: Request, res: Response) => {
       );
 
       if (practitionerResult.rows.length > 0 && practitionerResult.rows[0].schedule) {
-        const practitionerSchedule = JSON.parse(practitionerResult.rows[0].schedule); // Assuming schedule is stored as JSON string
-        const daySchedule = practitionerSchedule[dayOfWeek];
-        if (daySchedule && daySchedule.length === 2) {
-          allPossibleSlots = generateTimeSlots(daySchedule[0], daySchedule[1], DEFAULT_SLOT_DURATION_MINUTES);
+        try {
+          const practitionerSchedule = JSON.parse(practitionerResult.rows[0].schedule); // Assuming schedule is stored as JSON string
+          const daySchedule = practitionerSchedule[dayOfWeek];
+          if (daySchedule && Array.isArray(daySchedule) && daySchedule.length === 2) {
+            allPossibleSlots = generateTimeSlots(daySchedule[0], daySchedule[1], DEFAULT_SLOT_DURATION_MINUTES);
+          }
+        } catch (error) {
+          console.error('Error parsing practitioner schedule:', error);
+          // Fall back to default schedule if parsing fails
         }
       }
     }
@@ -493,11 +519,18 @@ export const updateAppointmentStatus = async (req: Request, res: Response) => {
 
     if (status === 'Checked-in') {
       const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
-      const maxSerialResult: QueryResult = await client.query(
-        'SELECT MAX(serial_number) AS max_serial FROM Appointments WHERE date = $1 FOR UPDATE',
+      // Use a more robust approach to prevent race conditions
+      const serialResult: QueryResult = await client.query(
+        `WITH next_serial AS (
+          SELECT COALESCE(MAX(serial_number), 0) + 1 AS next_num
+          FROM Appointments 
+          WHERE date = $1
+          FOR UPDATE
+        )
+        SELECT next_num FROM next_serial`,
         [today]
       );
-      const nextSerialNumber = (maxSerialResult.rows[0].max_serial || 0) + 1;
+      const nextSerialNumber = serialResult.rows[0].next_num;
       updateFields.push(`serial_number = $${paramCount++}`);
       params.push(nextSerialNumber);
     }

@@ -48,8 +48,14 @@ export const register = async (req: Request, res: Response) => {
         let nextPractitionerId = 'PR001';
         if (lastPractitionerResult.rows.length > 0) {
           const lastId = lastPractitionerResult.rows[0].id;
-          const num = parseInt(lastId.replace('PR', '')) + 1;
-          nextPractitionerId = `PR${String(num).padStart(3, '0')}`;
+          const numStr = lastId.replace('PR', '');
+          const num = parseInt(numStr, 10);
+          
+          if (isNaN(num) || num < 0) {
+            throw new Error(`Invalid practitioner ID format in database: ${lastId}`);
+          }
+          
+          nextPractitionerId = `PR${String(num + 1).padStart(3, '0')}`;
         }
         await client.query(
           'INSERT INTO Practitioners (id, user_id, name) VALUES ($1, $2, $3)',

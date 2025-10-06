@@ -15,8 +15,14 @@ async function generatePatientId(): Promise<string> {
     let nextIdNum = 1;
     if (rowsResult.rows.length > 0) {
       const lastId = rowsResult.rows[0].id;
-      const num = parseInt(lastId.replace('P', '')) + 1;
-      nextIdNum = num;
+      const numStr = lastId.replace('P', '');
+      const num = parseInt(numStr, 10);
+      
+      if (isNaN(num) || num < 0) {
+        throw new Error(`Invalid patient ID format in database: ${lastId}`);
+      }
+      
+      nextIdNum = num + 1;
     }
     const nextId = `P${String(nextIdNum).padStart(5, '0')}`;
     await client.query('COMMIT'); // Commit transaction

@@ -6,6 +6,14 @@ import { io } from '../index'; // Import the Socket.IO instance
 // Store active timers for no-show logic
 const noShowTimers: { [appointmentId: string]: NodeJS.Timeout } = {};
 
+// Cleanup function to clear all timers (should be called on server shutdown)
+export const cleanupTimers = () => {
+  Object.keys(noShowTimers).forEach(appointmentId => {
+    clearTimeout(noShowTimers[appointmentId]);
+    delete noShowTimers[appointmentId];
+  });
+};
+
 // Call the next patient in the queue
 export const callNextPatient = async (req: Request, res: Response) => {
   try {

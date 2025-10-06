@@ -119,10 +119,10 @@ export const addItemToList = async (req: Request, res: Response) => {
 // Delete an item from a data list by index
 export const deleteItemFromList = async (req: Request, res: Response) => {
   const { listName, itemIndex } = req.params;
-  const index = parseInt(itemIndex);
+  const index = parseInt(itemIndex, 10);
 
-  if (isNaN(index)) {
-    return res.status(400).json({ message: 'Invalid item index provided' });
+  if (isNaN(index) || index < 0) {
+    return res.status(400).json({ message: 'Invalid item index provided. Must be a non-negative integer.' });
   }
 
   try {
